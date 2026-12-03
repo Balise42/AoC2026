@@ -16,4 +16,14 @@ class Puzzle {
 	function inputAsChars(): array {
 		return str_split( file( $this->filename )[0], 1 );
 	}
+
+	function inputAsSparseBooleanMatrix(): array {
+		$lines = file( $this->filename );
+
+		return array_map( function ( string $line ) {
+			return array_keys( array_filter( str_split( $line ), function ( $a ) {
+				return $a === '#';
+			} ) );
+		}, $lines );
+	}
 }
