@@ -26,4 +26,8 @@ class Puzzle {
 			} ) );
 		}, $lines );
 	}
+
+	function inputAsStrings(): array {
+		return array_map( 'trim', file( $this->filename ) );
+	}
 }
