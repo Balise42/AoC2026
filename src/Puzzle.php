@@ -30,4 +30,8 @@ class Puzzle {
 	function inputAsStrings(): array {
 		return array_map( 'trim', file( $this->filename ) );
 	}
+
+	function inputAsGrid(): array {
+		return array_map( 'str_split', $this->inputAsStrings() );
+	}
 }
